@@ -9,7 +9,7 @@ export function Header() {
     <header>
       <div className="container nav-container">
         <div className="logo">
-          Ovos do Davi
+          Galinheiro do Davi
           <span>direto do produtor</span>
         </div>
         <nav>
@@ -22,7 +22,7 @@ export function Header() {
             className="btn btn-primario nav-btn-zap"
             onClick={() => pedirNoZap('Olá, vim pelo site e quero pedir ovos!')}
           >
-            Pedir no Zap
+            Pedir no WhatsApp
           </button>
         </nav>
       </div>

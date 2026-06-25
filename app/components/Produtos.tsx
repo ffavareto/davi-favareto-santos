@@ -27,7 +27,7 @@ export function Produtos() {
       imagem: 'https://github.com/ffavareto/images/blob/main/IMG_0149.JPEG?raw=true',
       mensagem: 'Gostaria de pedir um pente avulso de ovos.',
       destaque: false,
-      buttonText: 'Pedir no Zap',
+      buttonText: 'Pedir no WhatsApp',
     },
     {
       id: 2,
@@ -38,7 +38,7 @@ export function Produtos() {
       imagem: 'https://github.com/ffavareto/images/blob/main/IMG_0150.JPEG?raw=true',
       mensagem: 'Tenho interesse na assinatura de ovos.',
       destaque: true,
-      buttonText: 'Assinar no Zap',
+      buttonText: 'Assinar no WhatsApp',
     },
     {
       id: 3,
@@ -49,7 +49,7 @@ export function Produtos() {
       imagem: 'https://github.com/ffavareto/images/blob/main/comercio.png?raw=true',
       mensagem: 'Tenho um comércio e gostaria de cotar ovos em atacado.',
       destaque: false,
-      buttonText: 'Cotar no Zap',
+      buttonText: 'Cotar no WhatsApp',
     },
   ];
 
