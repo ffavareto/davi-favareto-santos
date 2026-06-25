@@ -1,5 +1,19 @@
 import { Metadata } from 'next';
+import { Rye, Nunito } from 'next/font/google';
 import './globals.css';
+
+const rye = Rye({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--fonte-rye',
+  display: 'swap',
+});
+
+const nunito = Nunito({
+  subsets: ['latin'],
+  variable: '--fonte-nunito',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'Ovos Frescos | Direto do Produtor - Qualidade e Frescor',
@@ -44,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body className={`${rye.variable} ${nunito.variable}`}>{children}</body>
     </html>
   );
 }
