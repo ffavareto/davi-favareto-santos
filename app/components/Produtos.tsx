@@ -1,90 +1,103 @@
-'use client';
-
-import { usePedirNoZap } from '@/app/hooks/usePedirNoZap';
+import Image from 'next/image';
+import { criarLinkWhatsApp } from '@/app/lib/whatsapp';
+import { ArrowUpRightIcon } from './Icons';
 
 type Produto = {
-  id: number;
+  id: string;
   tag: string;
   titulo: string;
   descricao: string;
   preco: string;
   imagem: string;
+  imagemAlt: string;
   mensagem: string;
-  destaque: boolean;
   buttonText: string;
 };
 
+const formatarMoeda = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
+
+const produtos: Produto[] = [
+  {
+    id: 'avulso',
+    tag: 'Pedido avulso',
+    titulo: 'Pente com 30 ovos',
+    descricao: 'Uma opção simples para comprar quando precisar e combinar a entrega pelo WhatsApp.',
+    preco: formatarMoeda.format(18),
+    imagem: '/images/ovos-pente.webp',
+    imagemAlt: 'Ovos em uma cesta da produção do Galinheiro do Davi',
+    mensagem: 'Olá! Gostaria de pedir 1 pente com 30 ovos por R$ 18,00. Pode me informar a disponibilidade e as condições de entrega?',
+    buttonText: 'Pedir 1 pente',
+  },
+  {
+    id: 'assinatura',
+    tag: 'Semanal ou quinzenal',
+    titulo: 'Assinatura de ovos',
+    descricao: 'Escolha receber toda semana ou a cada 15 dias, conforme a rotina da sua casa.',
+    preco: 'Consulte as condições',
+    imagem: '/images/ovos-assinatura.webp',
+    imagemAlt: 'Cesta de ovos sobre uma mesa de madeira',
+    mensagem: 'Olá! Tenho interesse na assinatura de ovos. Pode me explicar as opções semanal e quinzenal?',
+    buttonText: 'Quero assinar',
+  },
+  {
+    id: 'comercio',
+    tag: 'Sob consulta',
+    titulo: 'Atacado para comércios',
+    descricao: 'Para padarias, restaurantes, mercados e outros negócios. Quantidade e frequência combinadas.',
+    preco: 'Solicite uma cotação',
+    imagem: '/images/ovos-comercio.webp',
+    imagemAlt: 'Pentes de ovos preparados para fornecimento a comércios',
+    mensagem: 'Olá! Tenho um comércio e gostaria de solicitar uma cotação para compra de ovos em quantidade.',
+    buttonText: 'Cotar para meu comércio',
+  },
+];
+
 export function Produtos() {
-  const pedirNoZap = usePedirNoZap();
-
-  const produtos: Produto[] = [
-    {
-      id: 1,
-      tag: 'Para experimentar',
-      titulo: 'Pente avulso',
-      descricao: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pente com 30 ovos caipiras selecionados tamanho extra.',
-      preco: 'A partir de R$ 18,00',
-      imagem: 'https://github.com/ffavareto/images/blob/main/IMG_0149.JPEG?raw=true',
-      mensagem: 'Gostaria de pedir um pente avulso de ovos.',
-      destaque: false,
-      buttonText: 'Pedir no WhatsApp',
-    },
-    {
-      id: 2,
-      tag: 'Mais Popular',
-      titulo: 'Clube da assinatura',
-      descricao: 'Lorem ipsum dolor sit amet, consectetur adipiscing. Receba toda semana ou quinzena com desconto especial.',
-      preco: 'Frete grátis na região',
-      imagem: 'https://github.com/ffavareto/images/blob/main/IMG_0150.JPEG?raw=true',
-      mensagem: 'Tenho interesse na assinatura de ovos.',
-      destaque: true,
-      buttonText: 'Assinar no WhatsApp',
-    },
-    {
-      id: 3,
-      tag: 'Atacado',
-      titulo: 'Para comércios',
-      descricao: 'Lorem ipsum dolor sit amet, adipiscing elit. Caixas para padarias, restaurantes e mercados. Preço diferenciado.',
-      preco: 'Consulte condições',
-      imagem: 'https://github.com/ffavareto/images/blob/main/comercio.png?raw=true',
-      mensagem: 'Tenho um comércio e gostaria de cotar ovos em atacado.',
-      destaque: false,
-      buttonText: 'Cotar no WhatsApp',
-    },
-  ];
-
   return (
-    <section id="produtos" className="secao produtos">
+    <section id="opcoes" className="section products-section" aria-labelledby="titulo-opcoes">
       <div className="container">
-        <h2 className="titulo-secao">Nossas opções</h2>
-        <p className="subtitulo-secao">
-          Lorem ipsum dolor sit amet. Escolha a melhor forma de receber ovos frescos na sua casa ou comércio.
-        </p>
+        <div className="section-heading section-heading-center">
+          <p className="eyebrow">
+            <span aria-hidden="true" />
+            Para casa ou comércio
+          </p>
+          <h2 id="titulo-opcoes">Escolha a melhor opção para você.</h2>
+          <p>
+            Compre quando precisar, receba com frequência ou solicite uma cotação para o seu negócio.
+          </p>
+        </div>
 
-        <div className="produtos-grid">
+        <div className="products-grid">
           {produtos.map((produto) => (
-            <div
-              key={produto.id}
-              className={`produto-card ${produto.destaque ? 'destaque' : ''}`}
-            >
-              <img
-                className="produto-img"
-                src={produto.imagem}
-                alt={produto.titulo}
-              />
-              <div className="produto-info">
-                <span className="tag">{produto.tag}</span>
-                <h3 className="produto-titulo">{produto.titulo}</h3>
-                <p className="produto-desc">{produto.descricao}</p>
-                <span className="preco-destaque">{produto.preco}</span>
-                <button
-                  className={`btn ${produto.destaque ? 'btn-secundario' : 'btn-primario'}`}
-                  onClick={() => pedirNoZap(produto.mensagem)}
+            <article key={produto.id} className={`product-card product-${produto.id}`}>
+              <div className="product-image-wrap">
+                <Image
+                  src={produto.imagem}
+                  alt={produto.imagemAlt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, (max-width: 1020px) 50vw, 33vw"
+                  className="product-image"
+                />
+              </div>
+              <div className="product-content">
+                <p className="product-tag">{produto.tag}</p>
+                <h3>{produto.titulo}</h3>
+                <p className="product-description">{produto.descricao}</p>
+                <p className="product-price">{produto.preco}</p>
+                <a
+                  className="product-link"
+                  href={criarLinkWhatsApp(produto.mensagem)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {produto.buttonText}
-                </button>
+                  <ArrowUpRightIcon />
+                </a>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
