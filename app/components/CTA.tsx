@@ -1,22 +1,35 @@
-'use client';
+import { criarLinkWhatsApp } from '@/app/lib/whatsapp';
+import { WhatsAppIcon } from './Icons';
 
-import { usePedirNoZap } from '@/app/hooks/usePedirNoZap';
+const linkContato = criarLinkWhatsApp(
+  'Olá! Vim pelo site do Galinheiro do Davi e gostaria de consultar disponibilidade e entrega.',
+);
 
 export function CTA() {
-  const pedirNoZap = usePedirNoZap();
-
   return (
-    <section id="contato" className="secao cta-section">
+    <section id="contato" className="section cta-section" aria-labelledby="titulo-contato">
       <div className="container">
-        <h2 className="titulo-secao">Ainda com dúvida?</h2>
-        <p>Fale diretamente comigo pelo WhatsApp. Atendimento pessoal.</p>
-        <br />
-        <button 
-          className="btn btn-secundario"
-          onClick={() => pedirNoZap('Olá, tenho uma dúvida sobre os ovos.')}
-        >
-          Falar no WhatsApp
-        </button>
+        <div className="cta-card">
+          <div>
+            <p className="eyebrow">
+              <span aria-hidden="true" />
+              Fale direto com a gente
+            </p>
+            <h2 id="titulo-contato">Quer fazer seu pedido?</h2>
+            <p>
+              Consulte a disponibilidade, combine a entrega ou peça uma cotação para o seu comércio.
+            </p>
+          </div>
+          <a
+            className="btn btn-primary btn-large"
+            href={linkContato}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <WhatsAppIcon />
+            Chamar no WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );
